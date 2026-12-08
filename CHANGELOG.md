@@ -2,6 +2,10 @@
 
 All notable changes to PR Pulse are documented in this file.
 
+## [2.5.1] – 2026-12-08
+
+- **Bug fix**: Filters set to Remember no longer get wiped on reload — the popup's filter-sync effect could fire between the session restore and the UI handoff and write the defaults back over the stored filters.
+
 ## [2.5.0] – 2026-11-26
 
 - **Shortcut toggles**: `Cmd/Ctrl+Shift+P` (`Alt+Shift+P` on Firefox) opens and closes the popup or sidebar.

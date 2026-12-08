@@ -75,6 +75,10 @@
 	let activeFilters = $state<PopupFilters>(createDefaultFilters());
 	// Only for the rest of this popup session: somewhere to offer the test before the row goes away.
 	let justEnabled = $state(false);
+	// Gates the filter-sync effect until init() has handed the restored filters to `activeFilters`.
+	// Without it, the effect run that `session.open()` schedules lands in a microtask BEFORE init's
+	// `await` resumes, sees the mount-time defaults, and writes them over the restored filters on disk.
+	let isSessionReady = $state(false);
 	function handleKeydown(event: KeyboardEvent) {
 		const isFindShortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'f';
 		if (!isFindShortcut || !showSearchControls) return;
@@ -143,6 +147,7 @@
 
 		await session.open();
 		activeFilters = popup.filters;
+		isSessionReady = true;
 		unsubscribeStorage = storageOnChangedAddListener(onStorageChanged);
 	}
 
@@ -301,6 +306,10 @@
 	// The view decides which selections still mean something; this takes back what it applied and
 	// hands it to the session, which is what puts filters on disk for the badge to read.
 	$effect(() => {
+		if (!isSessionReady) {
+			return;
+		}
+
 		if (!sameFilters(activeFilters, view.filters)) {
 			activeFilters = view.filters;
 		}
