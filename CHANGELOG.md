@@ -11,6 +11,7 @@ All notable changes to PR Pulse are documented in this file.
 - **Toggle filters**: Draft PRs (Hide / Include / Only), review status and merge-conflict filters are single-line toggles.
 - **Onboarding**: One page that reveals each section as you continue, styled like Settings (compact rows, tooltips, toggles). Optional default tab, group-by-repo and repository limits.
 - **Website**: Copy covers the newer features, plus a Contributors section.
+- **Bug fix**: Filters set to Remember no longer get wiped on reload — the popup's filter-sync effect could fire between the session restore and the UI handoff and write the defaults back over the stored filters.
 
 ## [2.4.0] – 2026-11-25
 
